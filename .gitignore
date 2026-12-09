@@ -1,0 +1,18 @@
+# build output and tools
+node_modules/
+dist/
+
+# your shop data and logs - never upload these
+data/
+shop_data.json
+backup_*.json
+whatsapp-log.txt
+statements/
+*.log
+
+# optional: keep the installer password out of a PUBLIC repository
+# windows/build/installer.nsh
+
+# OS files
+Thumbs.db
+.DS_Store

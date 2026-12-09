@@ -1,0 +1,41 @@
+{
+  "name": "partsledger",
+  "version": "1.0.0",
+  "description": "Mobile spare parts shop management dashboard",
+  "main": "main.js",
+  "author": "PartsLedger",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.partsledger.app",
+    "productName": "PartsLedger",
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "wa.ps1",
+      "icon.ico",
+      "app/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "include": "build/installer.nsh"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+PARTSLEDGER - WINDOWS APP
+=========================
+
+RUN IT (nothing to install)
+  1. Extract the whole folder somewhere you can write to, for example
+     Documents or the Desktop (NOT inside "Program Files").
+  2. Double-click  PartsLedger.exe
+     The app opens in its own window (no tabs, no address bar).
+  3. Optional: double-click "Create Desktop Shortcut.vbs" once for a Desktop icon.
+
+SENDING A STATEMENT ON WHATSAPP (Windows)
+  1. Install the WhatsApp desktop app (Microsoft Store, or whatsapp.com/download)
+     and sign in once.
+  2. Open a customer's statement and press the green WhatsApp button.
+  3. WhatsApp opens on that customer's chat with the message typed in and the
+     PDF statement attached. Just press Send.
+     (Do not type for 2-3 seconds. If the PDF does not appear, press Ctrl+V in
+     the chat - the file is already on your clipboard.)
+  A copy of every statement you send is kept in the "statements" folder inside your
+  data folder, and a file  whatsapp-log.txt  in the data folder lists what happened
+  (handy if WhatsApp does not open). In the app: Settings > Data & AI shows the data
+  folder and has an "Open data folder" button (installed version). The installed
+  version's data folder is  %APPDATA%\PartsLedger\data
+  Without the WhatsApp desktop app, the button opens WhatsApp Web in the browser
+  and saves the PDF to your Downloads so you can attach it.
+
+YOUR DATA IS SAVED AUTOMATICALLY
+  - Everything is stored in the "data" folder next to the app:
+        data\shop_data.json            your whole database
+        data\backup_YYYYMMDD.json      one backup per day (last 14 kept)
+        data\browser\                  the app window's own settings (also your AI key)
+  - Close the app and open it again: it loads your shop by itself. No new
+    account, no uploading a file.
+  - To move your shop to another PC, copy the WHOLE folder (the data folder
+    goes with it).
+  - To keep a safe copy, copy the "data" folder or use Settings > Data & AI > Export File.
+
+IF PartsLedger.exe DOES NOT OPEN
+  - Double-click "PartsLedger.vbs" instead (same app).
+  - SmartScreen or antivirus may warn about PartsLedger.exe because it is not
+    code-signed: click "More info" > "Run anyway".
+  - The app uses PowerShell (built into Windows) to keep the database in the
+    folder. If it cannot start, you will see a message and the app opens in
+    manual mode (use Export to save your data).
+
+OPTIONAL - build a full installer (.exe with Start Menu entry)
+  Needs Node.js (https://nodejs.org) and internet, one time only:
+  double-click "build-installer.bat". The installer appears in the "dist" folder.
+  The installer asks for a password before it installs. The password is set in
+  build\installer.nsh (change it there, then build again). Only the installer is
+  built now (no portable .exe), so the password cannot be skipped that way.
+  The installed version keeps its data in your Windows user profile (AppData).
